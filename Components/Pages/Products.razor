@@ -1,0 +1,23 @@
+@page "/products"
+@using Workshop_8.Models
+@using Workshop_8.Components
+@using Workshop_8.Components.Layout
+@layout ProductLayout
+
+<h2>Products</h2>
+
+@foreach (var product in products)
+{
+    <ProductCard Product="@product" />
+}
+
+@code {
+    List<Product> products = new List<Product>()
+    {
+        new Product { Name = "Laptop", Image = "images/laptop.png", Price = 75000, Likes = 10 },
+        new Product { Name = "Mobile", Image = "images/mobile.png", Price = 35000, Likes = 15 },
+        new Product { Name = "Mouse", Image = "images/mouse.png", Price = 1000, Likes = 5 },
+        new Product { Name = "Keyboard", Image = "images/keyboard.png", Price = 2000, Likes = 8 },
+        new Product { Name = "Headphone", Image = "images/headphone.png", Price = 3000, Likes = 12 }
+    };
+}

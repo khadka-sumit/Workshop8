@@ -1,0 +1,41 @@
+@page "/foodmenu"
+@using Workshop_8.Components
+@using System.Linq
+
+<h2>Food Menu</h2>
+
+<button @onclick="SortByPrice">Sort by Price</button>
+<button @onclick="SortByName">Sort by Name</button>
+
+@foreach (var item in items)
+{
+    <ItemCard Name="@item.Name"
+              Ingredients="@item.Ingredients"
+              Price="@item.Price" />
+}
+
+@code {
+    List<Item> items = new List<Item>()
+    {
+        new Item { Name = "Momo", Ingredients = "Flour, Chicken, Onion", Price = 150 },
+        new Item { Name = "Pizza", Ingredients = "Flour, Cheese, Tomato", Price = 350 },
+        new Item { Name = "Chowmein", Ingredients = "Noodles, Vegetables", Price = 120 }
+    };
+
+    public class Item
+    {
+        public string Name { get; set; } = "";
+        public string Ingredients { get; set; } = "";
+        public decimal Price { get; set; }
+    }
+
+    void SortByPrice()
+    {
+        items = items.OrderBy(item => item.Price).ToList();
+    }
+
+    void SortByName()
+    {
+        items = items.OrderBy(item => item.Name).ToList();
+    }
+}

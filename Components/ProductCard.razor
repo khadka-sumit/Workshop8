@@ -1,0 +1,13 @@
+@using Workshop_8.Models
+
+<div class="card m-2 p-2">
+    <img src="@Product.Image" width="100" />
+    <h3>@Product.Name</h3>
+    <p>Price: @Product.Price</p>
+    <p>Likes: @Product.Likes</p>
+</div>
+
+@code {
+    [Parameter]
+    public Product Product { get; set; } = new();
+}

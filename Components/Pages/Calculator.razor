@@ -1,0 +1,16 @@
+@page "/calculator"
+@namespace Workshop_8.Components.Pages
+
+<h3>Calculator</h3>
+
+<input type="number" @bind="num1" />
+<input type="number" @bind="num2" />
+
+<br /><br />
+
+<button @onclick="Add">Add</button>
+<button @onclick="Subtract">Subtract</button>
+<button @onclick="Multiply">Multiply</button>
+<button @onclick="Divide">Divide</button>
+
+<p>Result: @result</p>
